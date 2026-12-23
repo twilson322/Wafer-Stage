@@ -1,53 +1,55 @@
-function r = scanStudy(p)
-%SCANSTUDY The same scan with feedback alone, with mass feedforward, and with mass and snap feedforward,
-%   the same scan with the first design's slower carrier loop, and the settling each one needs.
+function result = scanStudy(parameters)
+%SCANSTUDY The same scan with feedback alone, with mass feedforward, and with mass and snap
+%   feedforward, the same scan with the first design's slower carrier loop, and the settling each
+%   one needs.
 cases = [0, 0; 1, 0; 1, 1];
-r.names = {'feedback', 'mass', 'snap'};
-long = p;
-long.scan.settle_s = p.study.settleTimes_s(end);
-for k = 1:3
-    options = stage.sim.scanOptions(cases(k, 1), cases(k, 2));
-    r.(r.names{k}) = summary(p, options);
-    r.(r.names{k}).settle = settling(long, options);
+result.names = {'feedback', 'mass', 'snap'};
+long = parameters;
+long.scan.settle_s = parameters.study.settleTimes_s(end);
+for caseIndex = 1:3
+    options = stage.sim.scanOptions(cases(caseIndex, 1), cases(caseIndex, 2));
+    result.(result.names{caseIndex}) = summary(parameters, options);
+    result.(result.names{caseIndex}).settle = settling(long, options);
 end
-first = p;
-first.control.carrierCrossover_Hz = p.study.firstCarrierCrossover_Hz;
-r.slowCarrier = summary(first, stage.sim.scanOptions(1, 1));
-times = stage.model.setpointTimes(p);
-r.times = times;
-r.fieldTime_s = 2 * times.accelerate + p.scan.settle_s + times.expose;
+first = parameters;
+first.control.carrierCrossover_Hz = parameters.study.firstCarrierCrossover_Hz;
+result.slowCarrier = summary(first, stage.sim.scanOptions(1, 1));
+times = stage.model.setpointTimes(parameters);
+result.times = times;
+result.fieldTime_s = 2 * times.accelerate + parameters.scan.settle_s + times.expose;
 time = (0:0.0001:times.finish).';
-r.setpoint = stage.model.setpoint(time, p);
-r.setpoint.time_s = time;
+result.setpoint = stage.model.setpoint(time, parameters);
+result.setpoint.time_s = time;
 end
 
-function s = summary(p, options)
-out = stage.sim.simulateScan(p, options);
-s = stage.analysis.imagingError(out, p);
-s.time_s = out.time_s;
-s.error_m = out.error_m;
-s.offsetPeak_m = max(abs(out.offset_m));
-s.peakVoltage_V = out.peakVoltage_V;
-s.saturated = out.saturated;
-s.peakCurrent_A = max(abs(out.current_A));
+function report = summary(parameters, options)
+out = stage.sim.simulateScan(parameters, options);
+report = stage.analysis.imagingError(out, parameters);
+report.time_s = out.time_s;
+report.error_m = out.error_m;
+report.offsetPeak_m = max(abs(out.offset_m));
+report.peakVoltage_V = out.peakVoltage_V;
+report.saturated = out.saturated;
+report.peakCurrent_A = max(abs(out.current_A));
 end
 
-function s = settling(p, options)
-out = stage.sim.simulateScan(p, options);
-s.settle_s = p.study.settleTimes_s;
-s.average_m = zeros(size(s.settle_s));
-s.deviation_m = zeros(size(s.settle_s));
-for k = 1:numel(s.settle_s)
-    e = stage.analysis.imagingError(out, p, s.settle_s(k));
-    s.average_m(k) = e.worstAverage_m;
-    s.deviation_m(k) = e.worstDeviation_m;
+function report = settling(parameters, options)
+out = stage.sim.simulateScan(parameters, options);
+report.settle_s = parameters.study.settleTimes_s;
+report.average_m = zeros(size(report.settle_s));
+report.deviation_m = zeros(size(report.settle_s));
+for settleIndex = 1:numel(report.settle_s)
+    errors = stage.analysis.imagingError(out, parameters, report.settle_s(settleIndex));
+    report.average_m(settleIndex) = errors.worstAverage_m;
+    report.deviation_m(settleIndex) = errors.worstDeviation_m;
 end
-outside = find(s.average_m > p.limit.movingAverage_m | s.deviation_m > p.limit.movingDeviation_m, 1, 'last');
+outside = find(report.average_m > parameters.limit.movingAverage_m | ...
+    report.deviation_m > parameters.limit.movingDeviation_m, 1, 'last');
 if isempty(outside)
-    s.needed_s = 0;
-elseif outside == numel(s.settle_s)
-    s.needed_s = inf;
+    report.needed_s = 0;
+elseif outside == numel(report.settle_s)
+    report.needed_s = inf;
 else
-    s.needed_s = s.settle_s(outside + 1);
+    report.needed_s = report.settle_s(outside + 1);
 end
 end

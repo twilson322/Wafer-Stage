@@ -1,21 +1,21 @@
 function runStudy(name)
-%RUNSTUDY Run one study ('loop', 'scan', 'feedforward', 'six' or 'lot') with the default parameters and save its result to
-%   results/<name>.mat.
+%RUNSTUDY Run one study ('loop', 'scan', 'feedforward', 'six' or 'lot') with the default parameters
+%   and save its result to results/<name>.mat.
 root = fileparts(fileparts(mfilename('fullpath')));
 addpath(root);
-p = stage.defaultParameters();
-stage.validateParameters(p);
+parameters = stage.defaultParameters();
+stage.validateParameters(parameters);
 switch name
     case 'loop'
-        result = stage.analysis.loopStudy(p);
+        result = stage.analysis.loopStudy(parameters);
     case 'scan'
-        result = stage.analysis.scanStudy(p);
+        result = stage.analysis.scanStudy(parameters);
     case 'feedforward'
-        result = stage.analysis.feedforwardStudy(p);
+        result = stage.analysis.feedforwardStudy(parameters);
     case 'six'
-        result = stage.analysis.sixStudy(p);
+        result = stage.analysis.sixStudy(parameters);
     case 'lot'
-        result = stage.analysis.lotStudy(p);
+        result = stage.analysis.lotStudy(parameters);
     otherwise
         error('stage:unknownStudy', 'unknown study "%s"', name);
 end

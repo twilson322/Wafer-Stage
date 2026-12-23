@@ -1,25 +1,28 @@
-function r = loopResponse(p, frequencies_Hz)
-%LOOPRESPONSE Open-loop response of the chuck's position loop with the plant sampled exactly, the digital
-%   controller and its computation delay, while the carrier's own loop is closed.
-c = stage.control.controllerDesign(p);
-plant = stage.control.commandedPlant(p);
-T = c.period;
+function result = loopResponse(parameters, frequencies_Hz)
+%LOOPRESPONSE Open-loop response of the chuck's position loop with the plant sampled exactly, the
+%   digital controller and its computation delay, while the carrier's own loop is closed.
+controller = stage.control.controllerDesign(parameters);
+plant = stage.control.commandedPlant(parameters);
+period = controller.period;
 n = size(plant.A, 1);
-E = expm([plant.A, plant.B; zeros(2, n + 2)] * T);
+E = expm([plant.A, plant.B; zeros(2, n + 2)] * period);
 Ad = E(1:n, 1:n);
 Bd = E(1:n, n + 1:end);
-r.frequency_Hz = frequencies_Hz;
-r.loop = zeros(size(frequencies_Hz));
-r.plant = zeros(size(frequencies_Hz));
-for k = 1:numel(frequencies_Hz)
-    z = exp(2i * pi * frequencies_Hz(k) * T);
+result.frequency_Hz = frequencies_Hz;
+result.loop = zeros(size(frequencies_Hz));
+result.plant = zeros(size(frequencies_Hz));
+for frequencyIndex = 1:numel(frequencies_Hz)
+    z = exp(2i * pi * frequencies_Hz(frequencyIndex) * period);
     X = (z * eye(n) - Ad) \ Bd;
     chuck = plant.C * X;
     relative = plant.relative * X;
-    follow = stage.control.sectionsResponse(c.carrier, z) * z^(-c.delaySamples) / p.motor.forceConstant_NpA;
+    follow = stage.control.sectionsResponse(controller.carrier, z) * ...
+        z^(-controller.delaySamples) / parameters.motor.forceConstant_NpA;
     % The carrier's loop drives the motor from the chuck-to-carrier offset.
     motorPerLorentz = follow * relative(1) / (1 - follow * relative(2));
-    r.plant(k) = chuck(1) + chuck(2) * motorPerLorentz;
-    r.loop(k) = r.plant(k) * stage.control.sectionsResponse(c.chuck, z) * z^(-c.delaySamples) / p.lorentz.forceConstant_NpA;
+    result.plant(frequencyIndex) = chuck(1) + chuck(2) * motorPerLorentz;
+    result.loop(frequencyIndex) = result.plant(frequencyIndex) * ...
+        stage.control.sectionsResponse(controller.chuck, z) * z^(-controller.delaySamples) / ...
+        parameters.lorentz.forceConstant_NpA;
 end
 end
