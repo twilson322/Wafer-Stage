@@ -1,188 +1,188 @@
 {
- "summary": "A simulated chip-printing machine that keeps a moving silicon wafer on target to within {averageLimitNm} nm by learning from its own mistakes.",
- "coverAlt": "A silicon wafer on a levitated chuck riding a gantry of linear motors, in front of a violet disc",
- "dek": "Computer chips are printed with light onto a disc of silicon called a wafer. While the light shines, the wafer has to move at half a meter per second and still be in the right place to within a few nanometers. A human hair is about 80,000 nanometers wide. I simulated the machine that does this and the controller that steers it.",
- "figures": [
-  {
-   "value": "{sixLastNm} nm",
-   "label": "largest average position error after the machine has learned. It started at {sixFirstNm} nm, and my limit was {averageLimitNm} nm"
-  },
-  {
-   "value": "{budgetNm} nm",
-   "label": "total printing error over {lotWafers} wafers, counting both motion and heat. My limit was {overlayLimitNm} nm"
-  },
-  {
-   "value": "{accelerationG} g",
-   "label": "acceleration of the wafer, about as hard as a race car brakes"
-  },
-  {
-   "value": "{rampRatio} times",
-   "label": "less shaking after I changed only the timing of the motion"
-  }
- ],
- "exposeIntro": "Print a chip pattern yourself. Choose how the wafer moves, then press Expose. Go as fast as you can while both errors stay under their limits. The simulation runs in your browser.",
- "exposeNote": "The stripes are the printed lines, {printLineNm} nm wide. If they shift, the wafer was in the wrong place. If they blur, it was shaking. Both are drawn {printScale} times larger than they are.",
- "story": [
-  {
-   "heading": "What Is Happening",
-   "text": "Light shines through a narrow slit while the wafer slides under it, like paper through a scanner. If the wafer is off by a few nanometers, the wires on the chip end up in the wrong place and the chip may not work."
-  },
-  {
-   "heading": "Two Machines in One",
-   "text": "No single motor is both fast and that exact. So a heavy {carrierKg} kg carrier does the traveling and gets close. A {chuckKg} kg plate, called the chuck, floats inside it on magnets and does the fine positioning. Nothing touches the chuck, so it barely feels the carrier shake."
-  },
-  {
-   "heading": "How It Stays on Target",
-   "text": "The path is known in advance, so the controller works out the needed force before the wafer moves. This is called feedforward. Sensors then catch what is left over, and feedback corrects it {controlRateKhz} thousand times a second."
-  },
-  {
-   "heading": "How It Is Judged",
-   "text": "Each spot on the wafer is lit for {slitMs} ms. The average error in that time shifts the printed line. The shaking in that time blurs it. My limits are {averageLimitNm} nm of shift and {deviationLimitNm} nm of blur."
-  },
-  {
-   "heading": "Words to Know",
-   "text": "A nanometer (nm) is a millionth of a millimeter. A mode is a way that a part likes to vibrate, like a ruler held over the edge of a desk. A lot is a batch of {lotWafers} wafers."
-  }
- ],
- "section": [
-  "One scanning axis, taken apart. The chuck floats inside the carrier and never touches it."
- ],
- "sectionLabels": [
-  [
-   "lens",
-   "Lens, with the exposure slit under it"
+  "summary": "A simulated chip-making machine that keeps a moving silicon wafer within {averageLimitNm} nm of its target by learning from each scan.",
+  "coverAlt": "A silicon wafer on a levitated chuck riding a gantry of linear motors, in front of a violet disc",
+  "dek": "Computer chips are printed with light onto a silicon disc called a wafer. During printing, the wafer moves at half a meter per second and still has to be within a few nanometers of the right place. A human hair is about 80,000 nanometers wide. I simulated the machine that moves the wafer and the controller that steers it.",
+  "figures": [
+    {
+      "value": "{sixLastNm} nm",
+      "label": "largest average position error after the controller has learned from repeated scans. It started at {sixFirstNm} nm, and my limit was {averageLimitNm} nm"
+    },
+    {
+      "value": "{budgetNm} nm",
+      "label": "total printing error over {lotWafers} wafers, counting both motion and heat. My limit was {overlayLimitNm} nm"
+    },
+    {
+      "value": "{accelerationG} g",
+      "label": "acceleration of the wafer, about as hard as a race car brakes"
+    },
+    {
+      "value": "{rampRatio} times",
+      "label": "less vibration after I changed only the timing of the motion"
+    }
   ],
-  [
-   "wafer",
-   "Wafer, 300 mm"
+  "exposeIntro": "Print a chip pattern yourself. Choose how the wafer moves, then press Expose. Go as fast as you can while both errors stay under their limits. The simulation runs in your browser.",
+  "exposeNote": "The stripes are the printed lines, {printLineNm} nm wide. If they shift, the wafer was in the wrong place. If they blur, it was shaking. Both are drawn {printScale} times larger than they are.",
+  "story": [
+    {
+      "heading": "What Is Happening",
+      "text": "Light shines through a narrow slit while the wafer slides under it, like paper through a scanner. If the wafer is off by a few nanometers, the wires on the chip end up in the wrong place and the chip may not work."
+    },
+    {
+      "heading": "Two Machines in One",
+      "text": "No single motor is both fast and that precise. So a heavy {carrierKg} kg carrier covers the distance and gets close. A {chuckKg} kg plate, called the chuck, floats inside it on magnets and does the fine positioning. Nothing touches the chuck, so it barely picks up the carrier's vibration."
+    },
+    {
+      "heading": "How It Stays on Target",
+      "text": "The path is known in advance, so the controller works out the needed force before the wafer moves. This is called feedforward. Sensors then catch what is left over, and feedback corrects it {controlRateKhz} thousand times a second."
+    },
+    {
+      "heading": "How the Error Is Measured",
+      "text": "Each spot on the wafer is lit for {slitMs} ms. The average error in that time shifts the printed line. The shaking in that time blurs it. My limits are {averageLimitNm} nm of shift and {deviationLimitNm} nm of blur."
+    },
+    {
+      "heading": "Words to Know",
+      "text": "A nanometer (nm) is a millionth of a millimeter. A vibration mode is a way that a part tends to vibrate, like a ruler held over the edge of a desk. A lot is a batch of {lotWafers} wafers."
+    }
   ],
-  [
-   "chuck",
-   "Chuck, {chuckKg} kg, levitated"
+  "section": [
+    "One scanning axis, taken apart. The chuck floats inside the carrier and never touches it."
   ],
-  [
-   "lorentz",
-   "Magnetic actuators that push without touching"
+  "sectionLabels": [
+    [
+      "lens",
+      "Lens, with the exposure slit under it"
+    ],
+    [
+      "wafer",
+      "Wafer, 300 mm"
+    ],
+    [
+      "chuck",
+      "Chuck, {chuckKg} kg, levitated"
+    ],
+    [
+      "lorentz",
+      "Magnetic actuators that push without touching"
+    ],
+    [
+      "carrier",
+      "Carrier, {carrierKg} kg"
+    ],
+    [
+      "motor",
+      "Linear motor and rail"
+    ],
+    [
+      "base",
+      "Granite base"
+    ]
   ],
-  [
-   "carrier",
-   "Carrier, {carrierKg} kg"
+  "results": [
+    {
+      "heading": "Repeating the Scan Lowers the Error to under 1 nm",
+      "chart": "@learning",
+      "text": [
+        "The chuck is {massErrorPercent}% heavier than the controller assumes. At first that causes an error of {sixFirstNm} nm.",
+        "The machine repeats the same motion for every chip, so the same error comes back every time. After each scan the controller corrects its forces a little. This is called iterative learning control. By scan {sixScans} the error is under the limit. What remains is random noise, which cannot be learned."
+      ]
+    },
+    {
+      "heading": "A Small Weight Error Matters",
+      "chart": "@sources",
+      "text": [
+        "A {massErrorPercent}% error in the chuck's weight is {massErrorGrams} grams, about the weight of an egg. That alone causes {massOnlyNm} nm of error. Nobody can weigh a finished machine that exactly, so the controller has to learn it."
+      ]
+    },
+    {
+      "heading": "Heat Makes the Plate Expand",
+      "chart": "@lotSpread",
+      "text": [
+        "The motors and the light warm the chuck by only a few hundredths of a degree over {lotWafers} wafers. It still grows enough to put the print {rawLastNm} nm off.",
+        "Before printing, the machine measures small marks on each wafer and corrects for what it sees. That brings the error down to {cubicLastNm} nm."
+      ]
+    },
+    {
+      "heading": "Everything Together Stays under the Limit",
+      "chart": "@budget",
+      "text": [
+        "The motion error and the heat error have different causes, so they rarely peak together. Combined they come to {budgetNm} nm. The limit is {overlayLimitNm} nm."
+      ]
+    },
+    {
+      "heading": "Predicting How the Plate Bends",
+      "chart": "@error",
+      "text": [
+        "With feedback alone, the error reaches tens of thousands of nanometers, because the controller only reacts after the wafer has fallen behind. Calculating the force in advance removes most of that.",
+        "The rest comes from the chuck bending as it is pushed. Predicting that bend as well brings the scan under both limits, at {worstAverageNm} nm of shift and {worstDeviationNm} nm of blur."
+      ]
+    },
+    {
+      "heading": "Good Timing Cancels the Vibration",
+      "chart": "@ramp",
+      "text": [
+        "Accelerating makes the chuck vibrate {modeHz} times a second. If the acceleration ends at the right moment, it cancels that vibration, in the same way that a push at the right time can stop a swing.",
+        "My first timing left {firstRampNm} nm of shaking. The new timing leaves {rampNm} nm. Nothing else changed."
+      ]
+    }
   ],
-  [
-   "motor",
-   "Linear motor and rail"
+  "log": [
+    {
+      "title": "Half of the Error Was in My Simulation",
+      "symptom": "The first full simulation was off by 105 nm even when the controller knew everything about the machine.",
+      "cause": "My simulation used each acceleration value half a step too late. That is only 50 millionths of a second, but at these forces it matters.",
+      "fix": "It now uses the value from the middle of each step, and a test requires less than 1 nm when the controller knows the machine exactly."
+    },
+    {
+      "title": "I Filtered the Wrong Vibrations",
+      "symptom": "Controlling all six directions at once made the plate vibrate more and more.",
+      "cause": "I had set the controller to ignore the plate's first three vibration modes. Tilting the plate excites the fourth and fifth, which I had not checked.",
+      "fix": "Each direction now ignores the vibrations that its own forces can cause."
+    },
+    {
+      "title": "The Carrier Made the Chuck Vibrate",
+      "symptom": "The error stayed near {slowAverageNm} nm and went up and down with the spacing of the motor's magnets.",
+      "cause": "The motor magnets moved the carrier by up to {slowOffsetUm} µm. A weak magnetic spring between the two parts passed some of that on.",
+      "fix": "I made the carrier hold its position better, and the chuck now cancels most of that spring. The error fell to {worstAverageNm} nm."
+    },
+    {
+      "title": "The First Controller Was Almost Unstable",
+      "symptom": "It worked, but a check showed that a small extra delay would have made it shake.",
+      "cause": "I had copied its settings from a textbook and forgotten the time that the computer and the vibration filter take.",
+      "fix": "I redesigned it with those delays included, and it now has a healthy safety margin."
+    }
   ],
-  [
-   "base",
-   "Granite base"
-  ]
- ],
- "results": [
-  {
-   "heading": "Repeating the Scan Lowers the Error to under 1 nm",
-   "chart": "@learning",
-   "text": [
-    "The controller does not know that the chuck is {massErrorPercent}% heavier than it thinks. At first that costs {sixFirstNm} nm.",
-    "The machine repeats the same motion for every chip, so it makes the same mistake every time. After each scan it adjusts its forces a little. By scan {sixScans} the error is under the limit. What remains is random noise, which cannot be learned."
-   ]
-  },
-  {
-   "heading": "A Tiny Weight Error Matters",
-   "chart": "@sources",
-   "text": [
-    "A mistake of {massErrorPercent}% in the chuck's weight is {massErrorGrams} grams, about one egg. That alone causes {massOnlyNm} nm of error. Nobody can weigh a finished machine that exactly, so it has to learn."
-   ]
-  },
-  {
-   "heading": "Heat Makes the Plate Grow",
-   "chart": "@lotSpread",
-   "text": [
-    "The motors and the light warm the chuck by only a few hundredths of a degree over {lotWafers} wafers. It still grows enough to put the print {rawLastNm} nm off.",
-    "Before printing, the machine measures small marks on each wafer and corrects for what it sees. That brings the error down to {cubicLastNm} nm."
-   ]
-  },
-  {
-   "heading": "Everything Together Stays under the Limit",
-   "chart": "@budget",
-   "text": [
-    "The motion error and the heat error have different causes, so they rarely peak together. Combined they come to {budgetNm} nm. The limit is {overlayLimitNm} nm."
-   ]
-  },
-  {
-   "heading": "Knowing How the Plate Bends",
-   "chart": "@error",
-   "text": [
-    "With sensors alone, the error reaches tens of thousands of nanometers, because the controller only reacts after the wafer has fallen behind. Calculating the force in advance fixes most of that.",
-    "The rest comes from the chuck bending as it is pushed. Predicting that bend as well brings the scan under both limits, at {worstAverageNm} nm of shift and {worstDeviationNm} nm of blur."
-   ]
-  },
-  {
-   "heading": "Good Timing Cancels the Shaking",
-   "chart": "@ramp",
-   "text": [
-    "Speeding up taps the chuck and makes it ring like a bell, {modeHz} times a second. A second tap at the right moment cancels the first, just as you can stop a swing by pushing at the right time.",
-    "My first timing left {firstRampNm} nm of shaking. The new timing leaves {rampNm} nm. Nothing else changed."
-   ]
-  }
- ],
- "log": [
-  {
-   "title": "Half of the Error Was in My Simulation",
-   "symptom": "The first full simulation was off by 105 nm even when the controller knew everything about the machine.",
-   "cause": "My simulation used each acceleration value half a step too late. That is only 50 millionths of a second, but at these forces it matters.",
-   "fix": "It now uses the value from the middle of each step, and a test requires less than 1 nm when the controller knows the machine exactly."
-  },
-  {
-   "title": "I Silenced the Wrong Vibration",
-   "symptom": "Holding all six directions at once made the plate shake harder and harder.",
-   "cause": "I had set the controller to ignore the plate's first three ways of vibrating. Tilting the plate excites the fourth and fifth, and I had not looked at those.",
-   "fix": "Each direction now ignores the vibrations that its own forces can cause."
-  },
-  {
-   "title": "The Carrier Shook the Chuck",
-   "symptom": "The error stayed near {slowAverageNm} nm and went up and down with the spacing of the motor's magnets.",
-   "cause": "The magnets tugged the carrier around by up to {slowOffsetUm} µm. A weak magnetic spring between the two parts passed some of that on.",
-   "fix": "I made the carrier hold its position better, and the chuck now cancels most of that spring. The error fell to {worstAverageNm} nm."
-  },
-  {
-   "title": "The First Controller Was Almost Unstable",
-   "symptom": "It worked, but a check showed that a small extra delay would have made it shake.",
-   "cause": "I had copied its settings from a textbook and forgotten the time that the computer and the vibration filter take.",
-   "fix": "I redesigned it with those delays included, and it now has a healthy safety margin."
-  }
- ],
- "testIntro": "{testCount} automated checks run in about {testSeconds} s. These are the main ones.",
- "tests": [
-  "The planned motion never goes over its limits for speed, acceleration or smoothness.",
-  "The simulated plate vibrates at the frequencies published for a square plate.",
-  "Vibration measured in the simulation matches the math.",
-  "Taking smaller time steps does not change the answer.",
-  "The scan passes with the bend prediction and fails without it.",
-  "Ten rounds of learning bring the error below 1 nm.",
-  "Forces and sensors for all six directions agree with each other.",
-  "Heat going in equals heat coming out once the plate stops warming."
- ],
- "notes": [
-  {
-   "heading": "Where the Numbers Come From",
-   "text": "Every number on this page is read from saved simulation results by a script, not typed by hand."
-  },
-  {
-   "heading": "What Is Left Out",
-   "text": "The plate is simpler than one in a factory, which has channels and mirrors. Moving air, cooling water and drift of the lens are not included. The machine's hidden errors are values I picked."
-  },
-  {
-   "heading": "The Simulation on This Page",
-   "text": "It is the same simulation, rewritten for your browser and checked against the original."
-  },
-  {
-   "heading": "References",
-   "text": "Butler (2011), Position Control in Lithographic Equipment. Boerlage, Tousain and Steinbuch (2004), Jerk Derivative Feedforward Control. Bristow, Tharayil and Alleyne (2006), A Survey of Iterative Learning Control. Leissa (1973), The Free Vibration of Rectangular Plates."
-  }
- ],
- "run": "% In MATLAB, from the repository folder\ncd tests\nrunAllTests\ncd ..\naddpath scripts\nrunStudy('loop')          % under a minute\nrunStudy('scan')          % under a minute\nrunStudy('feedforward')   % a few minutes\nrunStudy('six')           % seconds\nrunStudy('lot')           % seconds\n% then, from a terminal in the repository folder\npython3 tools/export_web_data.py <site page folder> <site projects.json>",
- "learnIntro": "The chuck weighs {massErrorPercent}% more than the controller believes. Drag the slider to watch the same scan again and again as the machine learns from each try.",
- "learnNote": "Every try also has new random noise, so the error stops shrinking once only noise is left.",
- "warmIntro": "Printing warms the chuck and makes it grow. Each arrow shows how far a chip is printed from its correct place. Pick a correction and move through the {lotWafers} wafers.",
- "warmNote": "The arrows are drawn {arrowScale} million times larger than the errors. The corrections come from marks that are measured on each wafer."
+  "testIntro": "{testCount} automated checks run in about {testSeconds} s. These are the main ones.",
+  "tests": [
+    "The planned motion never goes over its limits for speed, acceleration or smoothness.",
+    "The simulated plate vibrates at the frequencies published for a square plate.",
+    "Vibration measured in the simulation matches the math.",
+    "Taking smaller time steps does not change the answer.",
+    "The scan passes with the bend prediction and fails without it.",
+    "Ten rounds of learning bring the error below 1 nm.",
+    "Forces and sensors for all six directions agree with each other.",
+    "Heat going in equals heat coming out once the plate stops warming."
+  ],
+  "notes": [
+    {
+      "heading": "Where the Numbers Come From",
+      "text": "Every number on this page is read from saved simulation results by a script, not typed by hand."
+    },
+    {
+      "heading": "What Is Left Out",
+      "text": "The plate is simpler than one in a factory, which has channels and mirrors. Moving air, cooling water and drift of the lens are not included. The machine's hidden errors are values I picked."
+    },
+    {
+      "heading": "The Simulation on This Page",
+      "text": "It is the same simulation, rewritten for your browser and checked against the original."
+    },
+    {
+      "heading": "References",
+      "text": "Butler (2011), Position Control in Lithographic Equipment. Boerlage, Tousain and Steinbuch (2004), Jerk Derivative Feedforward Control. Bristow, Tharayil and Alleyne (2006), A Survey of Iterative Learning Control. Leissa (1973), The Free Vibration of Rectangular Plates."
+    }
+  ],
+  "run": "% In MATLAB, from the repository folder\ncd tests\nrunAllTests\ncd ..\naddpath scripts\nrunStudy('loop')          % under a minute\nrunStudy('scan')          % under a minute\nrunStudy('feedforward')   % a few minutes\nrunStudy('six')           % seconds\nrunStudy('lot')           % seconds\n% then, from a terminal in the repository folder\npython3 tools/export_web_data.py <site page folder> <site projects.json>",
+  "learnIntro": "The chuck weighs {massErrorPercent}% more than the controller assumes. Drag the slider to see the same scan again and again as the controller learns from each one.",
+  "learnNote": "Every try also has new random noise, so the error stops shrinking once only noise is left.",
+  "warmIntro": "Printing warms the chuck and makes it grow. Each arrow shows how far a chip is printed from its correct place. Pick a correction and move through the {lotWafers} wafers.",
+  "warmNote": "The arrows are drawn {arrowScale} million times larger than the errors. The corrections come from marks that are measured on each wafer."
 }
