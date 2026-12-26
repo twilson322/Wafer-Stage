@@ -79,7 +79,7 @@
  ],
  "results": [
   {
-   "heading": "It Learns from Its Own Mistakes",
+   "heading": "Repeating the Scan Lowers the Error to under 1 nm",
    "chart": "@learning",
    "text": [
     "The controller does not know that the chuck is {massErrorPercent}% heavier than it thinks. At first that costs {sixFirstNm} nm.",
@@ -130,7 +130,7 @@
    "title": "Half of the Error Was in My Simulation",
    "symptom": "The first full simulation was off by 105 nm even when the controller knew everything about the machine.",
    "cause": "My simulation used each acceleration value half a step too late. That is only 50 millionths of a second, but at these forces it matters.",
-   "fix": "It now uses the value from the middle of each step, and a test requires less than 1 nm in the perfect case."
+   "fix": "It now uses the value from the middle of each step, and a test requires less than 1 nm when the controller knows the machine exactly."
   },
   {
    "title": "I Silenced the Wrong Vibration",
